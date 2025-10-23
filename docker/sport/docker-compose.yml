@@ -1,0 +1,11 @@
+services:
+
+  db:
+    image: postgres:${DB_TAG:-latest}
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+    ports:
+      - ${DB_PORT}:5432

@@ -1,0 +1,42 @@
+services:
+
+  pilot:
+    extends:
+      file: docker-common.yml
+      service: rockysshsystemd9
+    hostname: pilot.localdomain
+    ports:
+      - ${SSH_PORT0:-22}:22
+    volumes:
+      - ./ansible:/home/srvadmin/ansible
+      - ./artifacts:/mnt/artifacts
+
+  host1:
+    extends:
+      file: docker-common.yml
+      service: rockysshsystemd9
+    hostname: host1.localdomain
+    ports:
+      - ${SSH_PORT1:-23}:22
+      - 8000:8000
+
+  host2:
+    extends:
+      file: docker-common.yml
+      service: rockysshsystemd9
+    hostname: host2.localdomain
+    ports:
+      - ${SSH_PORT2:-24}:22
+      - 5432:5432
+
+  host3:
+    extends:
+      file: docker-common.yml
+      service: rockysshsystemd9
+    hostname: host3.localdomain
+
+  host4:
+    extends:
+      file: docker-common.yml
+      service: rockysshsystemd9
+    hostname: host4.localdomain

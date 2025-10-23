@@ -1,0 +1,30 @@
+services:
+
+  db:
+    image: postgres:${DB_TAG:-latest}
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+    ports:
+      - ${DB_PORT}:5432
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d
+
+  admin:
+    image: elestio/pgadmin:${ADMIN_TAG}
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${ADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${ADMIN_PASSWORD}
+      PGADMIN_LISTEN_PORT: 8080
+    ports:
+    - ${ADMIN_PORT}:8080
+
+  api:
+    image: movieapi:${API_TAG}
+    environment:
+      DB_URL: postgresql+psycopg2://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+    ports:
+      - ${API_PORT}:9000
